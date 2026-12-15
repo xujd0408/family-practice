@@ -1,0 +1,208 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>家庭练习站</title><meta name="description" content="初中化学配平与圆几何。选专题、看提示、练错题，无需注册。">
+<style>
+:root{font:16px/1.65 system-ui,sans-serif;color:#192f30;background:#edf3f0;--ink:#192f30;--muted:#526867;--green:#145e50;--line:#d7e2dc;--paper:#fff;--amber:#f6dd9d}*{box-sizing:border-box}body{margin:0}main{max-width:810px;margin:auto;padding:20px 16px 42px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px}header strong{letter-spacing:.08em}header span{color:var(--muted);font-size:.88rem}section,article,details.guide{background:var(--paper);border:1px solid var(--line);border-radius:19px;margin:12px 0;padding:clamp(15px,4vw,24px)}.hero{background:#143e37;color:white;padding:clamp(22px,7vw,42px);border:none;position:relative;overflow:hidden}.hero::after{content:"";width:240px;height:240px;position:absolute;right:-102px;bottom:-110px;border:2px solid #83ba9a;border-radius:50%;box-shadow:0 0 0 24px #77c19c24,0 0 0 48px #77c19c14;pointer-events:none}.hero p{color:#e4f1e9;position:relative;z-index:1;max-width:470px}.kicker{color:var(--green);font-weight:750;font-size:.9rem;letter-spacing:.07em}.hero .kicker{color:var(--amber)}h1,h2,p{margin:0 0 10px}h1{font-size:clamp(27px,6vw,43px);line-height:1.2}h2{font-size:1.25rem;line-height:1.45}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid article{margin:0;display:flex;flex-direction:column;align-items:start}.grid article button{margin-top:auto}.muted,footer{color:var(--muted)}footer{font-size:.88rem;margin-top:19px}button,summary{font:inherit;cursor:pointer;touch-action:manipulation}button{min-height:46px;background:white;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:8px 13px;font-weight:650}button.primary{background:var(--green);color:white;border-color:var(--green)}button:focus-visible,summary:focus-visible{outline:3px solid #377c9b;outline-offset:3px}button:disabled{cursor:default}button.choice{width:100%;text-align:left;margin:5px 0;display:flex;gap:10px;align-items:center}.letter{color:var(--green);font-weight:800}.answer-ok{background:#e6f4e9;border-color:#58986d}.answer-no{background:#fbebe8;border-color:#b35142}.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.feedback,.hint{padding:12px;border-radius:11px;background:#f2f6f3;margin:12px 0}.feedback ol{margin:6px 0;padding-left:24px}.feedback li{margin:.3em 0}.equation{font-weight:700;font-size:1.14rem;overflow-wrap:anywhere}summary{color:var(--green);font-weight:700;padding:5px 0}.guide .tip,.method{border-top:1px solid var(--line);padding:10px 0}.guide h3{font-size:1rem;margin:4px 0}progress{width:100%;height:10px;accent-color:var(--green);display:block;margin:10px 0 17px}.error{color:#882d27}table{border-collapse:collapse;width:100%;text-align:center}td,th{border-bottom:1px solid var(--line);padding:4px}input[type=file]{max-width:100%;margin:8px 0}[hidden]{display:none!important}@media(max-width:540px){.grid{grid-template-columns:1fr}}
+</style>
+<main><header><strong>家庭练习站</strong><span>无需注册 · 进度保存在本浏览器</span></header><div id="screen"></div><footer>不收集姓名或答题记录。换设备不会自动同步进度。</footer></main>
+<script>
+'use strict';
+const BASIC=[
+['镁燃烧','Mg O2','MgO',[2,1,2],'最小公倍数法','先看氧原子：O₂与MgO的氧数不同。',['氧原子最小公倍数为2，MgO配2、O₂配1。','右边有2个Mg，左边Mg配2。','核对并确认系数最简。'],'点燃'],
+['氢气燃烧','H2 O2','H2O',[2,1,2],'最小公倍数法','先配氧，再配氢。',['O₂有2个氧，水前配2。','右侧氢原子为4，H₂前配2。','核对氢氧原子及最简比。'],'点燃'],
+['铁在氧气中燃烧','Fe O2','Fe3O4',[3,2,1],'观察法','先观察Fe₃O₄的铁和氧。',['Fe₃O₄暂定1，含3个铁、4个氧。','Fe前配3，O₂前配2。','两边Fe3、O4，系数已最简。'],'点燃'],
+['铝燃烧','Al O2','Al2O3',[4,3,2],'奇数配偶法','氧一侧为偶数、一侧为奇数。',['Al₂O₃前配2，右侧氧变为6。','O₂前配3，左侧氧也为6。','右侧铝4个，Al配4。'],'点燃'],
+['磷燃烧','P O2','P2O5',[4,5,2],'最小公倍数法','氧原子数2与5的最小公倍数。',['2和5的最小公倍数为10。','O₂配5，P₂O₅配2。','右侧磷4个，P配4。'],'点燃'],
+['氯酸钾分解','KClO3','KCl O2',[2,2,3],'奇数配偶法','氧的3与2先配成相同偶数。',['KClO₃前配2，得到6个氧。','O₂前配3，氧数相等。','左侧K和Cl各2个，KCl前配2。'],'MnO₂催化、加热'],
+['过氧化氢分解','H2O2','H2O O2',[2,2,1],'观察法','先使氢相等，再观察剩余的氧。',['暂定H₂O₂为1，H₂O也为1。','剩余1个氧原子，O₂需1/2。','全部乘2，得2、2、1。'],'MnO₂催化'],
+['锌与稀盐酸','Zn HCl','ZnCl2 H2',[1,2,1,1],'观察法','先看ZnCl₂中的氯。',['ZnCl₂定1，含2个氯。','HCl配2，得到2个氢。','H₂配1，Zn配1。'],''],
+['一氧化碳还原氧化铁','Fe2O3 CO','Fe CO2',[1,3,2,3],'定一法','先定Fe₂O₃为1，利用碳守恒。',['Fe₂O₃定1，Fe配2。','CO与CO₂的系数相同，每个CO转化成CO₂多1个氧。','Fe₂O₃提供3个氧，因此CO和CO₂均配3。'],'高温'],
+['甲烷完全燃烧','CH4 O2','CO2 H2O',[1,2,1,2],'定一法','燃烧按碳、氢、氧顺序。',['CH₄定1，碳为1，CO₂配1。','氢为4，H₂O配2。','右侧氧4个，O₂配2。'],'点燃']];
+const ADV=[
+['高锰酸钾分解','KMnO4','K2MnO4 MnO2 O2',[2,1,1,1],'观察法','先看钾，再看锰，最后看氧。',['K₂MnO₄暂定1，右侧K2个，KMnO₄配2。','左侧Mn2个，右侧已有1个，再配1个MnO₂。','左侧O8个，右侧前两种物质共6个O，剩余2个O由1个O₂补齐。'],'加热'],
+['氧化铁与盐酸','Fe2O3 HCl','FeCl3 H2O',[1,6,2,3],'观察法','先配铁，再配氯，最后核对氢氧。',['Fe₂O₃定1，左侧Fe2个，FeCl₃配2。','右侧Cl为2×3＝6，HCl配6。','左侧H6个，H₂O配3；右侧O3个，与左侧相等。'],''],
+['铝与盐酸','Al HCl','AlCl3 H2',[2,6,2,3],'奇数配偶法','氯化铝对应3个氢，H₂要求氢为偶数。',['若AlCl₃定1，需要3HCl，氢数为奇数。','AlCl₃配2，HCl配6，使H为偶数。','H₂配3，左侧Al配2。'],''],
+['一氧化碳还原四氧化三铁','Fe3O4 CO','Fe CO2',[1,4,3,4],'定一法','定Fe₃O₄为1，利用碳守恒。',['Fe₃O₄定1，Fe配3。','CO与CO₂系数相同，每个CO变为CO₂多1个氧。','Fe₃O₄提供4个氧，CO与CO₂都配4。'],'高温'],
+['氯化铁与氢氧化钙','FeCl3 Ca(OH)2','Fe(OH)3 CaCl2',[2,3,2,3],'原子团整体法＋最小公倍数法','OH原子团保持不变，找2和3的最小公倍数。',['OH数2和3的最小公倍数是6。','Ca(OH)₂配3，Fe(OH)₃配2。','右侧Fe2个，FeCl₃配2；左侧Ca3个，CaCl₂配3。','检查Cl左右各6个。'],''],
+['氧化铁与硫酸','Fe2O3 H2SO4','Fe2(SO4)3 H2O',[1,3,1,3],'原子团整体法','把SO₄当作整体，先配硫酸根。',['Fe₂(SO₄)₃定1，有3个SO₄，H₂SO₄配3。','左侧H6个，H₂O配3。','左右Fe均为2，Fe₂O₃配1；氧均15个。'],''],
+['硫酸铝与氢氧化钠','Al2(SO4)3 NaOH','Al(OH)3 Na2SO4',[1,6,2,3],'原子团整体法','先看SO₄，再依次配Na和Al。',['Al₂(SO₄)₃定1，有3个SO₄，Na₂SO₄配3。','右侧Na6个，NaOH配6。','左侧Al2个，Al(OH)₃配2。','OH左右均6个，核对所有元素。'],''],
+['碳酸钠与盐酸','Na2CO3 HCl','NaCl H2O CO2',[1,2,2,1,1],'观察法','先配Na和Cl；CO₃已拆开，不能整体处理。',['Na₂CO₃定1，NaCl配2以配平Na。','右侧Cl2个，HCl配2。','H₂O配1、CO₂配1，分别配平H和C。','核对O：左侧3个，右侧1＋2＝3。'],''],
+['乙醇完全燃烧','C2H5OH O2','CO2 H2O',[1,3,2,3],'定一法','先碳、再氢、最后氧，别漏掉乙醇中的氧。',['乙醇定1，C2个，CO₂配2。','乙醇H共6个，H₂O配3。','右侧O共2×2＋3＝7，乙醇自带1个O。','还需6个O，O₂配3。'],'点燃'],
+['乙烷完全燃烧','C2H6 O2','CO2 H2O',[2,7,4,6],'定一法＋分数配平法','先碳、氢，最后氧；可以暂用分数。',['乙烷暂定1，C2个，CO₂配2。','H6个，H₂O配3。','右侧O共2×2＋3＝7，O₂暂配7/2。','所有系数同时乘2，得2、7、4、6。','核对C4、H12、O14，系数最简。'],'点燃']];
+function parse(f){let i=0;function n(){let s='';while(i<f.length&&/\d/.test(f[i]))s+=f[i++];return s?+s:1}function group(){let a={};while(i<f.length&&f[i]!==')'){if(f[i]==='('){i++;let g=group();i++;let m=n();for(const k in g)a[k]=(a[k]||0)+g[k]*m}else{let m=f.slice(i).match(/^[A-Z][a-z]?/);if(!m)throw Error('Invalid formula '+f);i+=m[0].length;let k=m[0];a[k]=(a[k]||0)+n()}}return a}return group()}
+function atoms(q,c){const sides=q.slice(1,3).map(s=>s.split(' '));let i=0;return sides.map(fs=>{let a={};for(const f of fs){let g=parse(f),v=c[i++];for(const k in g)a[k]=(a[k]||0)+g[k]*v}return a})}
+const gcd=(a,b)=>b?gcd(b,a%b):a;function valid(q,c){if(c.length!==q[3].length||c.some(x=>!Number.isInteger(x)||x<=0)||c.reduce(gcd)!==1)return false;let [a,b]=atoms(q,c);return [...new Set([...Object.keys(a),...Object.keys(b)])].every(k=>a[k]===b[k])}
+const sub=s=>s.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[+d]);function eq(q,c){let i=0;return q.slice(1,3).map(s=>s.split(' ').map(f=>{let v=c?.[i++];return (v&&v!==1?v:'')+sub(f)}).join(' + ')).join(' → ')}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}function choices(q){let a=q[3],o=[a,a.map(x=>x*2)];for(let i=0;o.length<4&&i<a.length*4;i++){let b=a.slice();let j=i%a.length;b[j]=Math.max(1,b[j]+(i<a.length?1:i<2*a.length?-1:2));if(!valid(q,b)&&!o.some(c=>String(c)===String(b)))o.push(b)}return shuffle(o)}
+
+
+const MATH=[
+  [
+    "同弧圆周角",
+    "圆 O 上 A、B、C、D 四点，C、D 在弦 AB 同侧。若 ∠ACB＝36°，则 ∠ADB 等于多少？",
+    [
+      "18°",
+      "36°",
+      "72°",
+      "144°"
+    ],
+    1,
+    "找两个角共同所对的弧。",
+    [
+      "∠ACB 与 ∠ADB 的两边都经过 A、B。",
+      "C、D 在弦 AB 同侧，两个圆周角所对的是同一段弧 AB。",
+      "同弧所对的圆周角相等，所以 ∠ADB＝36°。"
+    ]
+  ],
+  [
+    "圆心角与圆周角",
+    "圆 O 中，较短的弧 AB 所对的圆心角 ∠AOB＝118°。点 C 在较长的弧 AB 上。求 ∠ACB。",
+    [
+      "31°",
+      "59°",
+      "62°",
+      "118°"
+    ],
+    1,
+    "圆周角等于所对弧圆心角的一半。",
+    [
+      "C 在较长的弧上，所以 ∠ACB 对着不经过 C 的较短弧。",
+      "这段弧对应的圆心角为 118°。",
+      "∠ACB＝118° ÷ 2＝59°。"
+    ]
+  ],
+  [
+    "垂径定理",
+    "圆的半径为 13 厘米，圆心到弦 AB 的距离为 5 厘米。AB 多长？",
+    [
+      "8 厘米",
+      "12 厘米",
+      "18 厘米",
+      "24 厘米"
+    ],
+    3,
+    "从圆心向弦作垂线，再用勾股定理。",
+    [
+      "设垂足为 M，垂径定理给出 AM＝MB。",
+      "在直角三角形 OMA 中，AM＝√(13²−5²)＝12 厘米。",
+      "AB 是 AM 的两倍，所以长 24 厘米。"
+    ]
+  ],
+  [
+    "直径所对的角",
+    "AB 是圆的直径，点 C 在圆上且不同于 A、B。AB＝10，AC＝6。求 BC。",
+    [
+      "4",
+      "6",
+      "8",
+      "√136"
+    ],
+    2,
+    "先证明 ∠ACB 是直角。",
+    [
+      "AB 是直径，所对圆周角 ∠ACB＝90°。",
+      "AB 是斜边，BC²＝AB²−AC²＝100−36＝64。",
+      "所以 BC＝8。"
+    ]
+  ],
+  [
+    "圆内接四边形",
+    "A、B、C、D 依次在圆上，∠BAD＝3x＋15°，∠BCD＝2x＋10°，其中 x 表示度数。∠BAD 是多少？",
+    [
+      "72°",
+      "93°",
+      "108°",
+      "118°"
+    ],
+    2,
+    "用圆内接四边形的对角互补。",
+    [
+      "∠BAD 与 ∠BCD 是对角，和为 180°。",
+      "(3x＋15)＋(2x＋10)＝180，得 x＝31。",
+      "代入 ∠BAD＝3×31＋15＝108°。"
+    ]
+  ],
+  [
+    "切线与半径",
+    "P 是圆 O 外一点，PA 切圆于 A，OA＝5，OP＝13。求 PA。",
+    [
+      "8",
+      "10",
+      "12",
+      "18"
+    ],
+    2,
+    "过切点的半径垂直于切线。",
+    [
+      "OA 垂直于 PA，所以三角形 OAP 在 A 处为直角。",
+      "OP 为斜边，PA²＝13²−5²＝144。",
+      "所以 PA＝12。"
+    ]
+  ],
+  [
+    "圆心角和等腰三角形",
+    "圆 O 上有 A、B、C 三点，C 在较长的弧 AB 上，∠ACB＝38°。求 ∠OAB。",
+    [
+      "38°",
+      "52°",
+      "76°",
+      "104°"
+    ],
+    1,
+    "连接 OA、OB，先从圆周角求圆心角。",
+    [
+      "较短弧 AB 对应的圆心角 ∠AOB＝2×38°＝76°。",
+      "OA＝OB，三角形 AOB 是等腰三角形。",
+      "两个底角均为 (180°−76°)÷2＝52°。"
+    ]
+  ],
+  [
+    "半径相同的两条弦",
+    "同一个圆的半径为 10，弦 AB 长 16，弦 CD 长 12。两条弦到圆心的距离相差多少？",
+    [
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
+    1,
+    "比较两条弦的半弦长，不直接拿弦长做直角边。",
+    [
+      "从圆心向两弦作垂线，得到半弦长 8 和 6。",
+      "AB 到圆心的距离为 √(100−64)＝6；CD 到圆心的距离为 √(100−36)＝8。",
+      "两距离相差 2。"
+    ]
+  ]
+]
+;
+const CHEM_GUIDE="<summary>配平技巧速查<\/summary><div class=\"tip\"><strong>三条原则<\/strong><br>只改系数，不改下标；左右每种元素原子数相等；最终系数为最简正整数比（1可省略）。<\/div><div class=\"method\"><h3>① 最小公倍数法<\/h3><p>同种元素两边原子数不同：找最小公倍数，再倒推系数。<\/p><small>例：Al + O₂ → Al₂O₃，氧的公倍数取6。<\/small><\/div><div class=\"method\"><h3>② 奇数配偶法<\/h3><p>某元素一边为奇数、一边为偶数时，先把奇数一侧配成偶数。<\/p><small>例：Al₂O₃ 前配2，使氧原子数为6。<\/small><\/div><div class=\"method\"><h3>③ 观察法<\/h3><p>先配复杂化学式，优先配两边各只出现在一种物质中的元素，最后处理较简单的物质。<\/p><\/div><div class=\"method\"><h3>④ 定一法<\/h3><p>先假定一种复杂物质的系数为1，再依次推算其他系数。<\/p><\/div><div class=\"method\"><h3>⑤ 原子团整体法<\/h3><p>SO₄、NO₃、OH等原子团反应前后保持不变时，可以把它看作一个整体。<\/p><small>若原子团拆开（如碳酸盐与酸反应），就不能整体配平。<\/small><\/div><div class=\"method\"><h3>⑥ 分数配平法<\/h3><p>中间可以暂用分数，最后将全部系数同时乘以分母的最小公倍数，再化为最简整数比。<\/p><\/div><div class=\"tip\"><strong>常见题型<\/strong><p>有机物完全燃烧：先碳、再氢、最后氧。<br>括号外的下标要乘括号内每种原子数。<br>遇到 O₂，可留意氧原子数的奇偶性。<\/p><strong>口诀<\/strong><br>只改系数不改式，先复杂后简单；遇奇偶找公倍，燃烧先碳氢后氧；原子相等再化简。<\/div>\n";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chem=(id,title,items)=>({id,subject:'化学',grade:'初三',title,guide:CHEM_GUIDE,questions:items.map((q,i)=>({id:'q'+(i+1),title:q[0],prompt:eq(q)+(q[7]?'（'+q[7]+'）':''),hint:q[5],method:q[4],steps:q[6],chem:q}))});
+const BANKS=[chem('balance-basic','化学配平 · 基础',BASIC),chem('balance-advanced','化学配平 · 进阶',ADV),{id:'circle',subject:'数学',grade:'初三',title:'圆几何 · 专项',guide:'<summary>圆几何知识点速查</summary><p>同弧所对圆周角相等；圆周角等于同弧圆心角的一半；直径所对圆周角为直角。</p><p>垂直于弦的直径平分弦；圆内接四边形对角互补；切点所连半径垂直于切线。</p>',questions:MATH.map(([title,prompt,options,answer,hint,steps],i)=>({id:'q'+(i+1),title,prompt,options,answer,hint,steps}))}];
+for(const added of []){const b=normalize(added);if(BANKS.some(x=>x.id===b.id))throw Error('重复题库 ID：'+b.id);BANKS.push(b)}
+const KEY='family-practice-v1';let failedStorage=false;function read(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}}let db=read();db.reviews??={};db.imports??=[];db.last??={};function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{failedStorage=true;return false}}
+const screen=document.getElementById('screen');let round=null;
+const btn=(label,act,extra='')=>'<button type="button" '+extra+' data-act="'+act+'">'+label+'</button>';
+const all=()=>[...BANKS,...db.imports];const bank=id=>all().find(b=>b.id===id);
+const count=b=>Object.values(db.reviews[b.id]||{}).filter(Boolean).length;
+const guide=b=>b.guide?'<details class="guide">'+b.guide+'</details>':'';
+function set(html){screen.innerHTML=html;window.scrollTo(0,0);screen.querySelector('h1')?.focus({preventScroll:true});}
+function home(msg=''){round=null;set('<section class="hero"><div class="kicker">练习目录</div><h1 tabindex="-1">今天练哪一项？</h1><p>每题先自己试，需要时看一条提示。做完能看分步解析，也能只练错题。</p></section><div class="grid">'+all().map(b=>'<article><div class="kicker">'+esc(b.subject)+' · '+esc(b.grade)+'</div><h2>'+esc(b.title)+'</h2><p class="muted">'+b.questions.length+' 题 · 错题 '+count(b)+' 道'+(db.last[b.id]?' · 上次 '+db.last[b.id].n+'/'+db.last[b.id].total:'')+'</p>'+btn('打开专题','bank:'+b.id,'class="primary"')+'</article>').join('')+'</div><details class="guide"><summary>添加自己的题库</summary><p>导入 JSON 可添加任何科目的四选一练习。导入只影响当前浏览器，不会修改分享出去的网页。</p><p><a download="题库示例.json" id="sample">下载题库示例</a></p><label>选择题库文件 <input id="file" type="file" accept=".json,application/json"></label><p role="status">'+esc(msg)+'</p></details>'+(failedStorage?'<p class="error">当前浏览器无法保存数据，关闭页面后本轮记录可能丢失。</p>':''));
+const demo={id:'sample-english',title:'英语词汇 · 示例',subject:'英语',grade:'小学',questions:[{id:'apple',title:'认识水果',prompt:'哪个单词表示苹果？',options:['pear','apple','orange','banana'],answer:1,hint:'这个单词以字母 a 开头。',steps:['apple 表示苹果。','pear、orange、banana 分别表示梨、橙子和香蕉。']}]};document.getElementById('sample').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(demo,null,2));if(msg)screen.querySelector('details').open=true;}
+function landing(b){round=null;set('<section>'+btn('返回目录','home')+'<div class="kicker">'+esc(b.subject)+' · '+esc(b.grade)+'</div><h1 tabindex="-1">'+esc(b.title)+'</h1><p>共 '+b.questions.length+' 题，错题 '+count(b)+' 道。每题选择一个答案。</p><div class="row">'+btn('开始练习','start:'+b.id,'class="primary"')+btn('只练错题','review:'+b.id,count(b)?'':'disabled')+'</div></section>'+guide(b));}
+function start(b,only){let qs=b.questions.filter(q=>!only||db.reviews[b.id]?.[q.id]);if(!qs.length)return landing(b);
+round={b,only,list:qs.map(q=>({q,pick:null,opts:q.chem?choices(q.chem).map(v=>({label:v.join('、'),ok:valid(q.chem,v)})):shuffle(q.options.map((label,i)=>({label,ok:i===q.answer})))})),at:0};render();}
+function render(){const {b,list,at}=round;const {q,pick,opts}=list[at];const answered=pick!==null;let html='<section><div class="row">'+btn('返回专题','bank:'+b.id)+'<span class="kicker">第 '+(at+1)+' / '+list.length+' 题</span></div><progress value="'+(at+(answered?1:0))+'" max="'+list.length+'" aria-label="答题进度"></progress><h1 tabindex="-1" style="font-size:1.45rem">'+esc(q.title||b.title)+'</h1><p class="'+(q.chem?'equation':'')+'">'+esc(q.prompt)+'</p>';
+html+='<details class="hint"><summary>看方法提示</summary><p>'+esc((q.method?q.method+'：':'')+(q.hint||'先排除明显不符合题意的选项。'))+'</p></details>';
+html+=opts.map(({label,ok},i)=>btn('<span class="letter">'+('ABCD'[i])+'</span> '+esc(label)+(answered&&ok?' <span>✓ 正确答案</span>':'')+(answered&&pick===i&&!ok?' <span>你的选择</span>':''),'pick:'+i,'class="choice '+(answered&&ok?'answer-ok':answered&&pick===i?'answer-no':'')+'" '+(answered?'disabled':''))).join('');
+if(answered)html+='<div class="feedback" role="status"><strong>'+(opts[pick].ok?'答对了':'这道题已加入错题')+'</strong>'+(q.chem?'<p class="equation">'+esc(eq(q.chem,q.chem[3]))+'</p>':'')+'<ol>'+q.steps.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></div>'+btn(at+1===list.length?'查看成绩':'下一题','next','class="primary"');
+set(html+'</section>');if(answered)screen.querySelector('.feedback').setAttribute('tabindex','-1'),screen.querySelector('.feedback').focus();}
+function pick(i){const {b,list,at}=round,g=list[at];if(g.pick!==null||!g.opts[i])return;g.pick=i;(db.reviews[b.id]??={})[g.q.id]=!g.opts[i].ok;save();render();}
+function finish(){const {b,list,only}=round;const n=list.filter(x=>x.opts[x.pick].ok).length;if(!only){db.last[b.id]={n,total:list.length};save()}set('<section><div class="kicker">'+esc(b.title)+'</div><h1 tabindex="-1">答对 '+n+' / '+list.length+'</h1><p>当前专题还有 '+count(b)+' 道待复习错题。重做答对后会自动移出错题。</p><div class="row">'+btn('重练本专题','start:'+b.id,'class="primary"')+btn('只练错题','review:'+b.id,count(b)?'':'disabled')+btn('返回目录','home')+'</div></section>');}
+function normalize(f){const idOk=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/.test(x);const t=(x,m=500)=>typeof x==='string'&&x.trim()&&x.length<=m;if(!f||!idOk(f.id)||!t(f.title,90)||!t(f.subject,30)||!t(f.grade,30)||!Array.isArray(f.questions)||!f.questions.length||f.questions.length>250)throw Error('题库需要有效的 id、标题、科目、年级和 1–250 道题。');let ids=new Set();
+const questions=f.questions.map((q,i)=>{if(!q||!idOk(q.id)||ids.has(q.id)||!t(q.prompt,1000)||!Array.isArray(q.options)||q.options.length!==4||!q.options.every(x=>t(x,300))||new Set(q.options.map(x=>x.trim())).size!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3||!Array.isArray(q.steps)||!q.steps.length||q.steps.length>20||!q.steps.every(x=>t(x,500)))throw Error('第 '+(i+1)+' 题格式不正确：请检查唯一题号、四个不同选项、答案下标（0–3）和解析。');ids.add(q.id);return {id:q.id,title:t(q.title,120)?q.title:'',prompt:q.prompt,options:q.options,answer:q.answer,hint:t(q.hint)?q.hint:'',steps:q.steps}});
+return {id:f.id,title:f.title,subject:f.subject,grade:f.grade,questions};}
+screen.addEventListener('click',e=>{let el=e.target.closest('button[data-act]');if(!el||el.disabled)return;const [act,id]=el.dataset.act.split(':');if(act==='home')home();else if(act==='bank')landing(bank(id));else if(act==='start'||act==='review')start(bank(id),act==='review');else if(act==='pick')pick(+id);else if(act==='next'){if(round.at===round.list.length-1)finish();else{round.at++;render()}}});
+screen.addEventListener('change',async e=>{if(e.target.id!=='file'||!e.target.files[0])return;try{const file=e.target.files[0];if(file.size>500000)throw Error('单个题库请小于 500 KB。');const b=normalize(JSON.parse(await file.text()));if(bank(b.id))throw Error('题库 ID 已存在，请给新题库换一个 ID。');db.imports.push(b);const ok=save();home('已添加：'+b.title+(ok?'':'（仅当前页面有效）'));}catch(err){home(err instanceof SyntaxError?'无法读取 JSON，请按示例检查标点。':err.message);}});
+home();
+</script>
+</html>
