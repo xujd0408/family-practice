@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>九年级物理｜家庭练习站</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5fb;color:#182944;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}a{color:#234f91}main{max-width:920px;margin:auto;padding:20px clamp(14px,4vw,38px) 48px}nav{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1rem}.pill,button{background:white;color:#234f91;border:1px solid #aac0dd;border-radius:10px;padding:10px 14px;font:inherit}a.pill{text-decoration:none}[aria-current=page],button[aria-pressed=true]{background:#21487c;color:white}button{cursor:pointer}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,5vw,2.4rem)}h2{font-size:1.28rem;margin-top:1.55rem}h3{font-size:1.05rem}.hero,.card{padding:18px;border-radius:14px;background:white;border:1px solid #d7e2ef}.hero{background:#e6effc}.card{margin:.65rem 0}small,.muted{color:#425a77}.tasks{margin:.75rem 0;padding:0;border:0}.tasks label{display:flex;align-items:center;gap:.55rem;padding:8px 0}.tasks input{width:20px;height:20px;accent-color:#21487c;flex:none}progress{display:block;width:100%;accent-color:#21487c;margin:10px 0}.actions{display:flex;flex-wrap:wrap;gap:.55rem}.check{padding-left:10px;border-left:3px solid #adc4e1}.back{display:inline-block;padding:.35rem 0;margin-bottom:.5rem}footer{margin-top:1.5rem}.warning{padding:10px;background:#fff1cb}.muted a{overflow-wrap:anywhere}:focus-visible{outline:3px solid #9b4d07;outline-offset:3px}
+
+.jump{display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:.85rem 0 0}.jump a{padding:6px 10px;background:#fff;border:1px solid #aac0dd;border-radius:8px}.card ul{padding-left:1.4rem;margin:.45rem 0 .8rem}.card li{margin:.27rem 0}.example{background:#edf4fc;border-radius:9px;padding:9px 12px;margin:.55rem 0}.done-card{border-left:4px solid #39735b}.card[id]{scroll-margin-top:12px}.minor{display:inline-block;padding:.32rem 0;margin:.25rem 0}.foot-title{font-weight:700}</style>
+</head><body><main><a class="back" href="./">返回家庭练习站</a>
+<nav aria-label="物理复习入口"><a class="pill" id="tab-notes" href="?view=notes">知识点总结</a><a class="pill" id="tab-plan" href="?view=plan">复习打卡</a></nav>
+<section class="hero"><h1 id="title">九年级物理</h1><p id="intro"></p><p class="muted">按人教版常见内容归纳，按知识主题找，不用硬对章号。教材版本不同时，以学校用书为准。</p>
+<nav class="jump" id="jump" aria-label="按主题跳转"></nav>
+<div id="progress" hidden><progress id="bar" value="0" max="10" aria-label="专题复习进度"></progress><p id="stats" role="status"></p><button id="todo" type="button" aria-pressed="false">只看未完成</button></div><p class="warning" id="warning" role="status" hidden>当前浏览器无法保存，勾选只在本页有效。</p></section>
+<div id="topics"></div>
+<footer class="muted"><p>打卡无需登录，记录只保存在当前浏览器，不上传、不跨设备同步。网页不新增题库。</p><p><span class="foot-title">资料依据：</span><a href="https://www.pep.com.cn/products/jc/czjks/201510/t20151026_1250822.shtml">人教版九年级物理目录</a>、<a href="https://www.pep.com.cn/xw/zt/hd/12/xjcjs/cz/202409/t20240925_1995627.html">人教版修订说明</a>、<a href="https://www.moe.gov.cn/srcsite/A26/s8001/202204/t20220420_619921.html">教育部 2022 年版课程标准</a>。</p></footer>
+<noscript>请启用浏览器的 JavaScript 来查看总结和复习打卡。</noscript>
+</main><script>
+'use strict';
+const units=[["thermal","热学","分子热运动、内能与比热容",["扩散说明分子在不停地做无规则运动；一般温度越高，热运动越剧烈。","做功和热传递都能改变内能。温度是状态量，热量是热传递过程中转移的能量，不能说物体「含有多少热量」。","不发生物态变化、比热容近似不变时，Q = cmΔT。用热量大小时，ΔT 取温度变化量的绝对值。"],"同质量的两种液体用相同功率的装置加热相同时间，在散热可忽略或相近时，比温升；温升较小的比热容较大。","能解释等质量的水和沙子吸收同样多的热量，为什么水升温更少。"],["engine","热学","热机、热值与能量守恒",["汽油机四个冲程：吸气、压缩、做功、排气。压缩时机械能转化为内能；做功时燃气内能转化为机械能。","燃料完全燃烧释放的热量：Q = mq（按质量给出的热值）；η = 有用能量 ÷ 输入总能量 × 100%。","能量的总量守恒，不等于每一部分都能被利用。废气带走的能量、散热和摩擦等都会降低效率。"],"1 kg 某燃料完全燃烧放热 4×10⁷ J，若有效输出 1×10⁷ J，该过程效率为 25%。","能画出能量去向，并用总输入而不是散热量做效率的分母。"],["circuit","电学","电荷、电流与串并联",["同种电荷相斥、异种电荷相吸。电路中形成持续电流需要电源和闭合通路；规定正电荷运动方向为电流方向。","串联只有一条通路，各处电流相等；并联有多条支路，干路电流等于各支路电流之和。按节点认串并联，不按元件摆放位置判断。","电流表串联在被测支路中，电压表并联在被测元件两端。读数前看量程和分度值；课堂实验只用安全低压电源。"],"并联图中，若两条支路分别为 0.2 A 和 0.3 A，干路为 0.5 A；两个支路电流不必相等。","能在教材的电路图上指出电流表测哪一段，并区分通路、断路和短路。"],["voltage","电学","电压、电阻与变阻器",["串联总电压等于各部分电压之和；并联各支路两端的电压相等。","导体的电阻与材料、长度、横截面积和温度等有关。通常在同材料、同温度下，导线越长电阻越大，越粗电阻越小。","滑动变阻器通过改变接入电路的电阻丝长度调节电阻。先在图上圈出有效接入的那段电阻丝，再判断滑片移动的结果。"],"选电阻丝做对比时，研究长度就保持材料、粗细和温度等条件一致。","能在电路图上判断哪部分电阻丝接入，而不是死记「左移变大」。"],["ohm","电学","欧姆定律与伏安法",["对同一电阻保持温度等条件不变，用 I = U/R。公式中的 I、U、R 必须属于同一段电路、同一种状态。","串联总电阻 R总 = R₁ + R₂；并联 1/R总 = 1/R₁ + 1/R₂。两个正值电阻并联后，总电阻小于其中较小的电阻。","伏安法同时测被测电阻两端电压及流过它的电流，再用 R = U/I。小灯泡灯丝的电阻随温度变，不能把不同亮度下测出的阻值简单平均当作定值。"],"定值电阻两端为 6 V、流过 0.3 A，其阻值为 20 Ω。若用图像识别关系，先看横纵坐标再解释斜率。","能用控制变量说明如何分别研究电流与电压、电流与电阻的关系。"],["power","电学","电能、电功率与电热",["电功率表示电能转化的快慢：P = W/t；同一用电器的实际功率 P = UI。正常工作时，实际功率等于额定功率。","电功 W = Pt；恒定电压和电流时 W = UIt。1 kW·h = 3.6×10⁶ J；用 kW×h 得 kW·h，用 W×s 得 J。","电流和电阻恒定时，焦耳定律 Q = I²Rt。纯电阻用电器可视为电功全部转化为内能；有机械输出的电动机不适用 W = Q。"],"60 W 电器按此功率工作 1 小时耗电 0.06 kW·h。测小灯泡功率时应使用同一时刻的 U 和 I。","能区分额定与实际，算完用单位检查；并能说明用电量不只取决于功率。"],["home-electric","电学","家庭电路与安全用电",["家用电器通常并联，便于各自独立工作。认识火线、零线、保护接地线，各自用途不同。","家庭电路电流过大常见于短路或用电器总功率过大。过流保护与漏电保护针对的是不同风险。","安全检查只看教材电路图：不拆插座，不触碰裸露电线，更不在家用市电上做实验。"],"在示意图里对比短路造成的低阻通路与大功率电器集中使用，两者都可能导致过流。","能说清短路与过载的区别，并说出为什么不能把保护地线当零线用。"],["magnet","电磁与能源","磁场、电磁铁、电动机与发电机",["磁体外部磁感线从 N 极指向 S 极；磁感线是帮助描述磁场的模型，不是真实存在的线。电流周围存在磁场。","对通电螺线管用安培定则判断磁极；其他条件相同时，适当增加电流或线圈匝数通常能增强电磁铁的磁性。","电动机利用通电导体在磁场中受力，把电能变成机械能；发电机利用电磁感应，把机械能变成电能。"],"闭合电路的一部分导体在磁场中做切割磁感线运动，可能产生感应电流；只把导体静放在磁场中不会因此产生持续电流。","能分清「通电才动」和「先动产生感应」，并写出两种装置的能量去向。"],["signal","电磁与能源","电磁波与信息传递",["电磁波可以在真空中传播，声音不行；无线通信可以用电磁波传递信息。","在同一传播介质中，波速 v = λf。在真空中，电磁波速度约为 3.0×10⁸ m/s；频率越高，对应波长越短。","光纤利用光传播信号。区分信息、传输信号和通道，不把光纤或无线电都笼统称为「声音传播」。"],"把手机通话拆成三段：声音被转化为信号、信号传输、接收端把信号还原为声音。","能解释为什么无线电可横越真空，而喊话不能。"],["energy","电磁与能源","能源利用与可持续发展",["区分可再生与不可再生能源：例如太阳能、风能可再生，煤、石油和天然气不可再生。","太阳能电池将光能转化为电能，太阳能热水器主要把辐射能转化为内能。核电站可利用受控的核裂变释放能量来发电。","比较能源方案时同时看可获得性、稳定性和环境影响；能源利用有代价，不能只看某一项。"],"比较风电和火电时，不只问「哪种清洁」，也问「没风时怎么保证供电」。","能用同一套标准比较两种能源，并写出一种可行的节能办法。"]];
+const view=new URLSearchParams(location.search).get('view')==='plan'?'plan':'notes';
+const isPlan=view==='plan', key='fp-physics-grade9-review-v1';
+const el=id=>document.getElementById(id);
+let state={};
+if(isPlan){try{const saved=JSON.parse(localStorage.getItem(key)||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))state=saved;}catch{el('warning').hidden=false;}}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));}catch{el('warning').hidden=false;}}
+function tag(name,text){const n=document.createElement(name);if(text!==undefined)n.textContent=text;return n;}
+function link(text,href){const a=tag('a',text);a.href=href;return a;}
+function completed(id){return Array.isArray(state[id])&&state[id].slice(0,3).filter(x=>x===true).length===3;}
+function update(){if(!isPlan)return;const n=units.filter(([id])=>completed(id)).length;el('bar').max=units.length;el('bar').value=n;el('stats').textContent='已完成 '+n+' / '+units.length+' 个专题';}
+const groups=[...new Set(units.map(x=>x[1]))];
+const groupId=i=>'group-'+(i+1);
+let filter=false;
+function render(){
+ const root=el('topics'),jump=el('jump');root.replaceChildren();jump.replaceChildren();
+ groups.forEach((group,g)=>{
+   const section=tag('section');section.id=groupId(g);const h=tag('h2',group);section.append(h);
+   units.filter(x=>x[1]===group).forEach(([id,,title,points,example,goal])=>{
+     if(isPlan&&filter&&completed(id))return;
+     const card=tag('article');card.id=id;card.className='card'+(isPlan&&completed(id)?' done-card':'');card.append(tag('h3',title));
+     if(isPlan){
+       const p=tag('p','过关标准：'+goal);p.className='check';card.append(p);
+       const notes=link('查看本专题知识点','?view=notes#'+id);notes.className='minor';card.append(notes);
+       const fs=tag('fieldset');fs.className='tasks';fs.append(tag('legend','完成后勾选'));
+       const steps=['看知识点并口述核心规律','不看答案，重做一道课本例题或复述一次课本实验','隔天复查，能达到上面的过关标准'];
+       steps.forEach((text,i)=>{const label=tag('label');const input=tag('input');input.type='checkbox';input.checked=state[id]?.[i]===true;input.addEventListener('change',()=>{const current=Array.isArray(state[id])?state[id]:[false,false,false];current[i]=input.checked;state[id]=current;save();update();card.classList.toggle('done-card',completed(id));if(filter&&completed(id)){render();el('todo').focus();}});label.append(input,text);fs.append(label);});card.append(fs);
+     }else{
+       const ul=tag('ul');points.forEach(p=>ul.append(tag('li',p)));const p=tag('p','例子／实验：'+example);p.className='example';const g=tag('p','合上书检验：'+goal);g.className='check';card.append(ul,p,g);
+     }section.append(card);
+   });if(section.children.length>1){root.append(section);jump.append(link(group,'#'+groupId(g)));}
+ });
+ if(!root.children.length)root.append(tag('p','没有未完成的专题。点「显示全部」可以回看。'));update();
+}
+document.title='九年级物理'+(isPlan?'复习打卡':'知识点总结')+'｜家庭练习站';
+el('tab-'+view).setAttribute('aria-current','page');el('title').textContent='九年级物理 · '+(isPlan?'复习打卡':'知识点总结');
+el('intro').textContent=isPlan?'10 个专题，不用日历倒推。先补最弱的一项，每个专题用三步复习。':'按热学、电学、电磁与能源整理。每个专题都有核心概念、公式或易错点，以及一个合书检验目标。';
+el('progress').hidden=!isPlan;
+el('todo').addEventListener('click',e=>{filter=!filter;e.currentTarget.setAttribute('aria-pressed',String(filter));e.currentTarget.textContent=filter?'显示全部':'只看未完成';render();});render();
+const anchor=location.hash.slice(1);if(anchor&&el(anchor))requestAnimationFrame(()=>el(anchor).scrollIntoView());
+</script></body></html>
