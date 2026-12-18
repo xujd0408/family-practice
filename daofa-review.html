@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九年级道法 · 19周打卡（江西·学生自用版）</title>
+<style>
+:root{
+  --bg:#f4f7f9; --card:#ffffff; --ink:#1f2933; --muted:#5b6b78;
+  --main:#0b4f6c; --main2:#126e82; --accent:#e0b23c;
+  --line:#d5dfe4; --soft:#e8f4f8;
+  --ok:#2e7d5b; --warn:#c47f0a; --bad:#c0392b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC",-apple-system,sans-serif;
+  font-size:15px;line-height:1.75}
+header.top{position:sticky;top:0;z-index:50;background:var(--main);color:#fff;
+  padding:12px 18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.top-in{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.top h1{font-size:17px;margin:0;font-weight:700}
+.top .sub{font-size:12px;opacity:.85;margin-left:8px}
+.cd{margin-left:auto;font-size:13px;background:rgba(255,255,255,.16);
+  padding:5px 12px;border-radius:20px;white-space:nowrap}
+.bar{height:8px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s}
+nav{max-width:1080px;margin:0 auto;padding:0 0 10px;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:12.5px;padding:4px 11px;
+  border:1px solid rgba(255,255,255,.35);border-radius:14px}
+nav a:hover{background:rgba(255,255,255,.18)}
+main{max-width:1080px;margin:0 auto;padding:22px 18px 80px}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:20px 22px;margin-bottom:20px}
+.sec>h2{font-size:19px;color:var(--main);margin:0 0 14px;padding-bottom:10px;
+  border-bottom:2px solid var(--soft)}
+.sec>h2 small{font-weight:400;font-size:13px;color:var(--muted);margin-left:8px}
+h3.sh{font-size:15px;color:var(--main2);margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.kv{border:1px solid var(--line);border-radius:9px;padding:11px 14px;background:#fbfdfe}
+.kv b{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px}
+.kv span{font-size:14px;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);color:var(--main);font-weight:700}
+pre{background:#f0f3f5;border:1px solid var(--line);border-radius:8px;padding:14px;
+  font-family:Consolas,"Microsoft YaHei Mono",monospace;font-size:12.5px;
+  line-height:1.7;overflow-x:auto;white-space:pre}
+/* 周卡 */
+.week{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--main2);
+  border-radius:11px;padding:16px 18px;margin-bottom:14px}
+.week.light{border-left-color:var(--accent);background:#fffdf6}
+.week.done{background:#f2f9f5;border-left-color:var(--ok)}
+.whead{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:10px}
+.wtag{font-weight:700;color:#fff;background:var(--main2);padding:2px 10px;border-radius:12px;font-size:13px}
+.week.light .wtag{background:var(--accent)}
+.wdate{font-size:12.5px;color:var(--muted)}
+.wtitle{font-size:16px;font-weight:700;color:var(--main);flex:1;min-width:220px}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:10px;background:#fff2cf;color:#8a6100;font-weight:600}
+.pts{margin:8px 0 4px;padding-left:20px}
+.pts li{margin:3px 0;font-size:14px}
+.chk{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
+.chk li{display:flex;align-items:flex-start;gap:9px;padding:5px 0;border-top:1px dashed #e6eef2}
+.chk input{margin-top:5px;width:16px;height:16px;flex:none;cursor:pointer;accent-color:var(--main2)}
+.chk label{cursor:pointer;flex:1}
+.chk input:checked + label{text-decoration:line-through;color:var(--muted)}
+.mrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;
+  padding-top:10px;border-top:1px solid var(--line)}
+.mrow>span{font-size:12.5px;color:var(--muted)}
+.mbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 12px;
+  font-size:13px;cursor:pointer;color:var(--muted);font-family:inherit}
+.mbtn.on-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.mbtn.on-q{background:var(--warn);color:#fff;border-color:var(--warn)}
+.mbtn.on-x{background:var(--bad);color:#fff;border-color:var(--bad)}
+.tag-user{font-size:11.5px;color:var(--muted);margin-left:auto}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.btn{border:none;border-radius:9px;padding:9px 18px;font-size:14px;cursor:pointer;
+  background:var(--main);color:#fff;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--main);border:1px solid var(--line)}
+.btn.warn{background:var(--bad)}
+/* 检索演练 */
+#drillBox{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fbfdfe}
+#drillWords{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#drillWords span{background:var(--soft);border:1px solid #b9d4de;border-radius:7px;
+  padding:5px 11px;font-size:13.5px}
+#timer{font-size:30px;font-weight:700;color:var(--main);font-family:Consolas,monospace}
+/* 错题本 */
+.formrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:10px}
+input[type=text],input[type=date],select,textarea{width:100%;padding:8px 10px;
+  border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:14px;background:#fff}
+textarea{min-height:56px;resize:vertical}
+#errList li{border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:8px;
+  background:#fbfdfe;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+#errList .et{flex:none;font-weight:700;color:var(--main2);min-width:26px}
+#errList .ec{flex:1}
+#errList .del{border:none;background:none;color:var(--bad);cursor:pointer;font-size:13px}
+.tip{background:#fdf6e3;border-left:4px solid var(--accent);padding:10px 14px;
+  border-radius:0 8px 8px 0;font-size:13.5px;margin:10px 0}
+.g{color:var(--ok)}.y{color:var(--warn)}.r{color:var(--bad)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:20px}
+@media print{
+  header.top,nav,.ctrl,#drillBox,.formrow,.btn,.del,.no-print{display:none!important}
+  body{background:#fff;font-size:11pt}
+  .sec,.week{break-inside:avoid;box-shadow:none}
+  main{padding:0}
+}
+@media(max-width:640px){
+  .top h1{font-size:15px}.cd{margin-left:0}
+  main{padding:14px 12px 60px}
+  .sec{padding:15px 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <h1>九年级道法 · 19周打卡<span class="sub">江西中考 · 学生自用版 · 寒假前学完两册</span></h1>
+    <div class="cd" id="cd">—</div>
+  </div>
+  <div class="top-in"><div class="bar"><i id="bar"></i></div></div>
+  <nav>
+    <a href="./">返回家庭练习站</a>
+    <a href="#s0">江西考试卡</a>
+    <a href="#s1">全书逻辑链</a>
+    <a href="#s2">每周怎么用</a>
+    <a href="#s3">19周打卡</a>
+    <a href="#s4">开卷检索演练</a>
+    <a href="#s5">错题本</a>
+    <a href="#s6">考前必看</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="ctrl no-print">
+  <button class="btn" onclick="window.print()">打印 / 存为 PDF</button>
+  <button class="btn ghost" id="btnExpand">展开全部周</button>
+  <button class="btn ghost" id="btnCollapse">只看未完成</button>
+  <button class="btn warn" id="btnReset">清空本机记录</button>
+</div>
+
+<div class="tip no-print">
+  打卡、掌握度和错题只保存在当前浏览器，不上传、不跨设备同步。本地旧版记录不会自动带入。<br>
+  本页保留原来的 19 周安排和日期，晚一点开始也可以从第 1 周按顺序做。九下课目是暂排的，请对照学校发的教材。
+</div>
+
+<p id="saveWarning" class="tip no-print" role="status" hidden>当前浏览器无法保存记录。请勿刷新或关闭页面，先用「打印 / 存为 PDF」保留进度。</p>
+
+<!-- 0 江西考试卡 -->
+<section class="sec" id="s0">
+  <h2>一、江西中考 · 开卷备考提示</h2>
+  <p>考试形式、分值与时间请以当年江西省教育考试院及学校通知为准。以下是开卷复习练习方法。</p>
+  <h3 class="sh">开卷的三个真相</h3>
+  <table>
+    <tr><th style="width:34%">真相</th><th>对策</th></tr>
+    <tr><td>开卷分更难拿：主观题书上没有现成答案，要自己组织</td><td>背熟六大答题模板，见本页「考前必看」</td></tr>
+    <tr><td>开卷也有时间限制，不能逐页翻找</td><td>每周练「开卷检索演练」，练到看到词手就知道落在哪</td></tr>
+    <tr><td>道法+历史同一场，容易顾此失彼</td><td>下学期起做完整合卷限时训练，练分配不练单科</td></tr>
+  </table>
+</section>
+
+<!-- 1 全书逻辑链 -->
+<section class="sec" id="s1">
+  <h2>二、全书逻辑链 <small>先搞懂为什么这么排，再去学单课</small></h2>
+<pre>【上册：中国的事】
+  谁来领导？  → 第1-3课（坚持党的全面领导）
+       ↓
+  我们在哪？  → 第4-6课（进入新时代：方位·思想·成就）
+       ↓
+  怎么走？    → 第7-8课（奋进新征程：两步走·中国式现代化·高质量发展）
+       ↓
+  目标是啥？  → 第9-10课（共圆中国梦：团结统一·民族复兴·青年担当）
+       ↓
+【下册：中国与世界】
+  世界啥样？  → 第1-4课（我们共同的世界：地球村·潮流·联合国·两个大局）
+       ↓
+  中国咋做？  → 第5-7课（建设美好世界：和平发展·大国担当·命运共同体）
+       ↓
+  我成为谁？  → 第8-10课（争做时代新人：理想信念·过硬本领·担当精神）</pre>
+  <div class="tip">一句话记住全学年：<b>上册解决"国家为什么能行"，下册解决"世界该怎么样、我该怎么做"。</b></div>
+</section>
+
+<!-- 2 每周怎么用 -->
+<section class="sec" id="s2">
+  <h2>三、每周固定四步 <small>约3.5小时／周</small></h2>
+  <table>
+    <tr><th style="width:14%">步骤</th><th style="width:12%">时间</th><th>做什么</th><th style="width:26%">产出</th></tr>
+    <tr><td>① 看地图</td><td>15分钟</td><td>看本周这课在全书链条里的位置</td><td>明白为什么学这个</td></tr>
+    <tr><td>② 通读划句</td><td>60分钟</td><td>读课本 + 对照知识清单划核心概念</td><td>课本上有标记</td></tr>
+    <tr><td>③ 自测三问</td><td>40分钟</td><td><b>合上书</b>回答本周自测三问，答不出回课本</td><td>自己批自己</td></tr>
+    <tr><td>④ 做题归因</td><td>60分钟</td><td>做一组题，错题按五类归因登记到错题本</td><td>错题本有记录</td></tr>
+  </table>
+  <h3 class="sh">每次学完必须给出三个判断之一</h3>
+  <p><b class="g">✔ 已过关</b> — 能合上书答出全部自测三问，两周后回头抽查一次即可。<br>
+     <b class="y">？ 有疑问</b> — 能说大意但说不完整，<b>48小时内</b>回课本再读一遍该框并重做错题。<br>
+     <b class="r">✘ 未掌握</b> — 完全答不出，<b>本周内必须补</b>，否则进入滚雪球模式。</p>
+</section>
+
+<!-- 3 打卡主体 -->
+<section class="sec" id="s3">
+  <h2>四、19周打卡 <small id="stat"></small></h2>
+  <div id="weeks"></div>
+</section>
+
+<!-- 4 检索演练 -->
+<section class="sec" id="s4">
+  <h2>五、开卷检索演练 <small>每周一次，10个词 90 秒</small></h2>
+  <div id="drillBox">
+    <p style="margin:0 0 6px">点「抽一组」，然后<b>对着课本</b>找出每一课在哪儿。时间到就停。</p>
+    <div><span id="timer">90</span><span style="font-size:13px;color:#5b6b78"> 秒</span></div>
+    <div id="drillWords"><span style="background:none;border:none;padding:0">点击下面按钮开始。</span></div>
+    <div class="ctrl" style="margin-bottom:0">
+      <button class="btn" id="btnDrill">抽一组</button>
+      <button class="btn ghost" id="btnStop">停止</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5 错题本 -->
+<section class="sec" id="s5">
+  <h2>六、错题本 <small>五类归因，一个月后统计占比最高的就是你下个月主攻方向</small></h2>
+  <table>
+    <tr><th style="width:14%">类别</th><th style="width:38%">典型表现</th><th>补救办法</th></tr>
+    <tr><td>① 概念类</td><td>分不清"根本政治制度"和"基本政治制度"；把"行列"读成"前列"</td><td>把两个易混点抄同一张卡片对照背</td></tr>
+    <tr><td>② 审题类</td><td>问"根本原因"答成"主要原因"；漏看"错误的""不包括"</td><td>做题先圈三样：设问动词、限定词、题眼</td></tr>
+    <tr><td>③ 检索类<br>（开卷特有）</td><td>明知答案在书上却翻不到</td><td>每周练上面的检索演练</td></tr>
+    <tr><td>④ 组织类</td><td>找对了点但写成流水账，没有"材料＋观点"结构</td><td>背六大模板，答题前先花20秒列草稿</td></tr>
+    <tr><td>⑤ 书写类</td><td>字迹潦草、序号混乱、超框</td><td>每周限时抄写一篇标准答案，模仿分点格式</td></tr>
+  </table>
+  <h3 class="sh">登记一道错题</h3>
+  <div class="formrow">
+    <input type="date" id="eDate">
+    <select id="eType">
+      <option value="①概念">① 概念类</option>
+      <option value="②审题">② 审题类</option>
+      <option value="③检索">③ 检索类</option>
+      <option value="④组织">④ 组织类</option>
+      <option value="⑤书写">⑤ 书写类</option>
+    </select>
+    <input type="text" id="eSrc" placeholder="来源，如：九上单元二卷 第12题">
+  </div>
+  <textarea id="eNote" placeholder="正确答案要点 / 我当时错在哪"></textarea>
+  <div class="ctrl" style="margin-bottom:0">
+    <button class="btn" id="btnAddErr">添加</button>
+    <span id="errCount" style="font-size:13px;color:#5b6b78"></span>
+  </div>
+  <h3 class="sh">已登记错题</h3>
+  <ul id="errList" style="list-style:none;padding:0;margin:0"></ul>
+</section>
+
+<!-- 6 考前必看 -->
+<section class="sec" id="s6">
+  <h2>七、考前必看 · 十个最不允许错的点</h2>
+  <table>
+    <tr><th style="width:6%">#</th><th>易错点</th></tr>
+    <tr><td>1</td><td>主要矛盾<b>变了</b>，但<b>基本国情</b>和<b>最大发展中国家地位没变</b></td></tr>
+    <tr><td>2</td><td>2035年是<b>基本实现</b>现代化；本世纪中叶才建成<b>强国</b></td></tr>
+    <tr><td>3</td><td><b>根本原因</b>只有四个"了"；坚持党的领导属于<b>主要原因</b></td></tr>
+    <tr><td>4</td><td>爱国主义是<b>民族精神</b>核心，改革创新是<b>时代精神</b>核心</td></tr>
+    <tr><td>5</td><td>共同富裕 ≠ 同步富裕 ≠ 同时富裕 ≠ 同等富裕</td></tr>
+    <tr><td>6</td><td>中国式现代化五特征：人口规模巨大、共同富裕、两个文明协调、人与自然和谐共生、和平发展道路</td></tr>
+    <tr><td>7</td><td>新发展<b>理念</b>是五个词，新发展<b>格局</b>是双循环，新发展<b>阶段</b>是发展处境</td></tr>
+    <tr><td>8</td><td><b>根本</b>政治制度＝人民代表大会制度；民族区域自治制度是<b>基本</b>政治制度</td></tr>
+    <tr><td>9</td><td>和平与发展<b>仍是</b>时代主题；历史潮流是和平、发展、合作、共赢</td></tr>
+    <tr><td>10</td><td>中国三个定位：世界和平的建设者、全球发展的贡献者、国际秩序的维护者</td></tr>
+  </table>
+  <h3 class="sh">万能结尾句（任何"你打算怎么做"都适用）</h3>
+  <pre>① 树立远大理想，把个人理想融入国家和民族的事业。
+② 努力学习科学文化知识，练就过硬本领。
+③ 培养创新精神和实践能力，积极参加社会实践。
+④ 增强社会责任感，热心公益、服务社会。
+⑤ 坚定"四个自信"，做自信的中国人；胸怀天下，关注人类命运。</pre>
+  <div class="tip">使用提醒：不要照抄五条。根据题目材料<b>删减或替换1—2条</b>，避免答案千篇一律。</div>
+</section>
+
+<footer>
+  由原江西学生自用复习计划整理，供自学参考。教材及考试政策以当年官方材料和学校通知为准。<br>
+  拿到课本后请先核对目录，尤其九下目录存在"7课版/10课版"两种说法，以课本为准；具体表述以课本原文为最终标准。
+</footer>
+
+</main>
+
+<script>
+/* ============ 周数据 ============ */
+const START = new Date(2026, 8, 14);   // 2026-09-14 周一
+const GOAL  = new Date(2027, 0, 22);   // 2027-01-22 目标完成日
+
+const W = [
+{w:1, unit:'九上 · 第一单元', title:'第1课 百年大党风华正茂', light:false,
+ pts:['<b>三件大事</b>：新民主主义革命→建立新中国；社会主义革命→确立社会主义制度；改革开放新的伟大革命',
+      '三次飞跃：<b>站起来 · 富起来 · 强起来</b>（与上面三件大事一一对应）',
+      '<b>伟大建党精神</b>：坚持真理、坚守理想，践行初心、担当使命，不怕牺牲、英勇斗争，对党忠诚、不负人民',
+      '<b>中国精神</b> = 民族精神（核心爱国主义）+ 时代精神（核心改革创新）'],
+ tests:['三件大事分别对应"站起来/富起来/强起来"的哪一个？','伟大建党精神32个字能完整写出来吗？','中国精神由哪两部分构成，各自核心是什么？'],
+ tasks:['把本页「全书逻辑链」这张图看懂','对照《学纲》第1课，在课本上划出核心概念']},
+
+{w:2, unit:'九上 · 第一单元', title:'第2课 坚持以人民为中心', light:false,
+ pts:['<b>初心使命</b>：为中国人民谋幸福、为中华民族谋复兴',
+      '<b>根本宗旨</b>：全心全意为人民服务',
+      '<b>党的奋斗目标</b>：人民对美好生活的向往；<b>发展的根本目的</b>：增进民生福祉',
+      '<b>共同富裕</b>是中国特色社会主义的本质要求，是长期历史过程，<b>≠同步/同时/同等富裕</b>'],
+ tests:['初心使命 vs 根本宗旨，能分开说吗？','"发展的根本目的"和"党的奋斗目标"分别是哪句？','共同富裕为什么不能说成同步富裕、同等富裕？'],
+ tasks:['做完第2课自测三问','做一组"共同富裕"辨析题并归因']},
+
+{w:3, unit:'九上 · 第一单元', title:'第3课 党是领导一切的 ＋ 单元一整理', light:false,
+ pts:['<b>三句定论</b>：党的领导是中国特色社会主义<b>最本质的特征</b>、制度<b>最大优势</b>；党是<b>最高政治领导力量</b>',
+      '党政军民学，东西南北中，党是领导一切的',
+      '<b>两个确立</b>：确立习近平同志党中央的核心、全党的核心地位；确立习近平新时代中国特色社会主义思想的指导地位',
+      '<b>两个维护</b>：维护习近平总书记核心地位；维护党中央权威和集中统一领导'],
+ tests:['三句定论能原文说出来吗？','"两个确立""两个维护"各自完整内容？','"为什么某项工作必须坚持党的领导"能列出三条理由吗？'],
+ tasks:['<b>单元整理</b>：合上书画一张第1—3课的关联图','做单元一综合题']},
+
+{w:4, unit:'九上 · 第二单元', title:'第4课 新的历史方位（国庆减量周）', light:true,
+ pts:['新时代起点：<b>党的十八大（2012年）</b>，不是十九大',
+      '<b>当前社会主要矛盾</b>：人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾',
+      '<b>变与没变</b>：主要矛盾变了；基本国情（社会主义初级阶段）和最大发展中国家地位<b>没变</b>'],
+ tests:['主要矛盾完整表述是什么？','"变了"和"没变"各指什么？','新时代三个"意味着"能说出两条以上吗？'],
+ tasks:['只做自测三问即可，不硬赶进度']},
+
+{w:5, unit:'九上 · 第二单元', title:'第5课 新时代的思想旗帜', light:false,
+ pts:['历史地位<b>三句</b>：当代中国马克思主义、二十一世纪马克思主义；中华文化和中国精神的时代精华；实现马克思主义中国化新的飞跃',
+      '<b>十个明确</b>＝核心要义，<b>十四个坚持</b>＝基本方略，<b>六个必须坚持</b>＝世界观和方法论',
+      '<b>六个必须坚持</b>：人民至上、自信自立、守正创新、问题导向、系统观念、胸怀天下'],
+ tests:['三句历史地位能说出来吗？','"十个明确""十四个坚持""六个必须坚持"各是什么定位？','默写六个必须坚持，至少说出三个。'],
+ tasks:['默写六个必须坚持','对照课本核对，错的抄三遍']},
+
+{w:6, unit:'九上 · 第二单元', title:'第6课 中国腾飞谱新篇 ＋ 单元二整理', light:false,
+ pts:['<b>五维成就</b>：经济（第二大经济体）· 民主（全过程人民民主）· 文化 · 民生（脱贫攻坚战）· 生态（绿水青山）',
+      '<b>根本原因</b>只有一句四个"了"：开辟了道路、形成了理论体系、确立了制度、发展了文化',
+      '<b>主要原因</b>另算：党的领导、以经济建设为中心、改革开放、科教兴国、新发展理念、人民艰苦奋斗等'],
+ tests:['五个维度各能说出一条标志性成就吗？','四个"了"能一字不错说出来吗？','看到"脱贫/社保/医保"材料能立刻联想到哪句？'],
+ tasks:['<b>单元整理</b>：做单元二综合题','把"根本原因模板"抄到便签上']},
+
+{w:7, unit:'九上 · 第三单元', title:'第7课 擘画宏伟蓝图', light:false,
+ pts:['<b>时间表</b>：2020全面小康（已实现）→ 2035<b>基本实现</b>社会主义现代化 → 本世纪中叶建成社会主义现代化<b>强国</b>',
+      '<b>中国式现代化五特征</b>：人口规模巨大、全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路',
+      '本质要求最顶层一条：<b>坚持中国共产党领导</b>'],
+ tests:['2020/2035/本世纪中叶三节点分别对应什么？','五个特征能一字不错写出来吗？','为什么说中国式现代化创造了人类文明新形态？'],
+ tasks:['画一遍两步走时间表（不看书写）','默写五个特征']},
+
+{w:8, unit:'九上 · 第三单元', title:'第8课 实现高质量发展 ＋ 单元三整理', light:false,
+ pts:['<b>新发展理念</b>各自解决什么：创新→动力｜协调→不平衡｜绿色→人与自然｜开放→内外联动｜共享→公平正义',
+      '<b>三个第一</b>：科技是第一生产力、人才是第一资源、创新是第一动力；<b>教育是民族振兴社会进步的基石</b>',
+      '科技国情：已进入创新型国家<b>行列</b>（不是前列）；卡点瓶颈仍多',
+      '<b>新质生产力</b>：创新起主导作用，高科技、高效能、高质量，关键是质优',
+      '<b>新发展格局</b>：以国内大循环为主体、国内国际双循环相互促进'],
+ tests:['五大理念各解决什么问题？','三个"第一"能分清吗？','给一段材料，你能判断是哪个理念吗？'],
+ tasks:['<b>单元整理</b>：做一道三大理念的材料题','把"三个新（阶段/理念/格局）"做成对照卡片']},
+
+{w:9, unit:'九上 · 第四单元', title:'第9、10课 凝聚团结伟力 · 实现伟大梦想 ＋ 九上串讲', light:false,
+ pts:['民族关系：<b>平等团结互助和谐</b>；方针：<b>民族平等、民族团结、各民族共同繁荣</b>',
+      '<b>一国两制</b>前提是"一国"（一个中国原则）；<b>九二共识</b>核心是坚持一个中国原则',
+      '<b>中国梦本质</b>：国家富强、民族振兴、人民幸福；<b>实现途径三个必须</b>：走中国道路、弘扬中国精神、凝聚中国力量',
+      '自信的中国人：对国家有认同、对文化有底气、对发展有信心'],
+ tests:['民族关系 vs 处理民族关系的方针，两组词能区分吗？','"一国两制"的前提是什么？','如果问"作为中学生你打算怎么做"，能现场列出四条吗？'],
+ tasks:['单元四整理','<b>做一套九上完整综合卷 —— 第一次自我验收</b>']},
+
+{w:10, unit:'九下 · 第一单元', title:'第1课 人类共有的家园', light:false,
+ pts:['世界四个基本特征：<b>经济全球化、世界多极化、文化多样性、社会信息化</b>',
+      '经济全球化<b>双刃</b>：促进资源配置，也使风险与危机跨国传递 → 既要顺应潮流又要居安思危',
+      '尊重文化差异、平等交流对话；学习外来文化要<b>以我为主、兼收并蓄</b>'],
+ tests:['四个基本特征能说全吗？','经济全球化的正反影响各是什么？','"以我为主、兼收并蓄"适用于什么问题？'],
+ tasks:['做完第1课自测三问']},
+
+{w:11, unit:'九下 · 第一单元', title:'第2、3课 时代潮流 · 走近联合国 ＋ 单元一整理', light:false,
+ pts:['<b>时代主题</b>：和平与发展（即使有冲突，这个表述不变）',
+      '威胁和平的主要障碍：<b>霸权主义、强权政治</b>',
+      '<b>联合国宗旨</b>：维护国际和平与安全，促进国际合作与发展；原则含<b>不干涉内政</b>',
+      '中国是联合国<b>创始会员国</b>、安理会常任理事国；1971年是<b>恢复</b>合法席位，不是加入'],
+ tests:['时代主题完整表述是什么？','威胁和平的因素有哪些，主要障碍是什么？','"不可阻挡的历史潮流"一句包含哪四个词？'],
+ tasks:['做"时代主题＋联合国宗旨"专项题','练检索：90秒内找到联合国宗旨所在页']},
+
+{w:12, unit:'九下 · 第二单元', title:'第4课 胸怀"两个大局"（进入第二单元）', light:false,
+ pts:['<b>两个大局</b>：中华民族伟大复兴战略全局 ＋ 世界百年未有之大变局，二者<b>深度联动</b>',
+      '我国发展仍处于重要<b>战略机遇期</b>，机遇大于挑战',
+      '做法：<b>准确识变、科学应变、主动求变</b>；立足国情办好自己的事'],
+ tests:['"两个大局"分别是什么？','"准确识变、科学应变、主动求变"适合答什么题型？','机遇和挑战能各举两条吗？'],
+ tasks:['<b>单元整理</b>：做单元一综合题']},
+
+{w:13, unit:'九下 · 第二单元', title:'第5课 坚持和平发展道路', light:false,
+ pts:['<b>"国强必霸"不是历史定律</b>，它是西方殖民史的推论，用来炮制"中国威胁论"',
+      '中国不会称霸：历史文化传统、社会主义国家性质、独立自主的和平外交政策、时代潮流',
+      '惯用<b>四个词</b>记做法：尊重、共赢、安全、互鉴'],
+ tests:['如何反驳"国强必霸"？能说出三条理由吗？','我国外交政策的完整名称是什么？','<b>三个"者"定位</b>背得出来吗？'],
+ tasks:['做一道"国强必霸"辨析题（高频考点）']},
+
+{w:14, unit:'九下 · 第二单元', title:'第6课 做负责任大国', light:false,
+ pts:['中国担当五领域：维护和平（维和、护航）· 全球治理（双碳）· 对外援助 · 促进发展（一带一路）· 救灾援助',
+      '<b>三个"者"</b>：世界和平的建设者、全球发展的贡献者、国际秩序的维护者',
+      '担当讲求<b>尽力而为、量力而行</b>；坚持共同但有区别的责任；援助<b>不附加任何政治条件</b>'],
+ tests:['"中国担当"能举出三个不同领域的例子吗？','三个"者"定位是什么？','"尽力而为、量力而行"适合答什么题？'],
+ tasks:['做一道"中国担当"材料题']},
+
+{w:15, unit:'九下 · 第二单元', title:'第7课 构建人类命运共同体 ＋ 单元二整理', light:false,
+ pts:['<b>五个图景</b>：建设持久和平、普遍安全、共同繁荣、开放包容、清洁美丽的世界',
+      '为什么要构建：各国相互依存空前加深，许多全球性问题<b>没有哪个国家能独自应对</b>',
+      '中国智慧/方案：人类命运共同体理念、<b>共商共建共享</b>全球治理观、一带一路、三大倡议'],
+ tests:['五个图景能一字不错背出来吗？','构建人类命运共同体的原因能说两点吗？','"中国贡献了哪些智慧"能列出四项吗？'],
+ tasks:['<b>单元整理</b>：做单元二综合题']},
+
+{w:16, unit:'九下 · 第三单元', title:'第8课 坚定理想信念（元旦减量周）', light:true,
+ pts:['<b>理想指引人生方向，信念决定事业成败</b>',
+      '<b>人民有信仰，国家有力量，民族有希望</b>',
+      '筑牢根基：用科学理论武装头脑、投身实践、把个人理想融入国家和民族事业'],
+ tests:['能说出理想信念重要的两句话吗？','"人民有信仰，国家有力量，民族有希望"适用于哪些题型？'],
+ tasks:['只做自测三问即可，不硬赶进度']},
+
+{w:17, unit:'九下 · 第三单元', title:'第9、10课 练就过硬本领 · 锤炼担当精神', light:false,
+ pts:['终身学习：学习伴随成长<b>没有终点</b>；纸上得来终觉浅，绝知此事要躬行',
+      '职业选择三考虑：<b>自身实际 + 社会需要 + 国家发展需要</b>；工作不分高低贵贱',
+      '担当五层面：对自己（自立自强）· 对他人（关心集体）· 对社会（志愿服务）· 对国家（立志报国）· 对世界（胸怀天下）'],
+ tests:['为什么要树立终身学习理念？','职业规划除了考虑自己还要考虑什么？','"担当"这个抽象词能给出三个具体做法吗？'],
+ tasks:['<b>单元整理</b>：做单元三综合题']},
+
+{w:18, unit:'全册', title:'九下串讲 ＋ 上下册打通', light:false,
+ pts:['画一张九上→九下的完整逻辑图：<b>谁来领导→在哪→怎么走→目标→世界→中国咋做→我成为谁</b>',
+      '标注跨册联系：如九上"中国式现代化走和平发展道路" ↔ 九下"国强必霸不是历史定律"',
+      '把上面这些点连成一张能用三句话讲完的图'],
+ tests:['能否在3分钟内讲完两册书的完整逻辑？','能否说出至少三组跨册关联？','能否在90秒内定位任意一个考点的课次？'],
+ tasks:['做一道<b>跨册综合题</b>','独立完成全书逻辑图']},
+
+{w:19, unit:'全册', title:'全书验收周', light:false,
+ pts:['回看所有标 <b>？</b> 和 <b>✘</b> 的课，逐条清零',
+      '翻一遍<b>自己的错题本</b>（不是重新做题），统计五类归因占比',
+      '再做一轮<b>开卷检索演练</b>，确认一个关键词能在10秒内定位'],
+ tests:['还有几课被标成 ✘？清零了吗？','错题本里占比最高的归因类别是哪一类？','能否90秒内说出每课的"一句话定位"？'],
+ tasks:['<b>做一套完整模拟卷 —— 期末对标</b>','整理课本便签/目录页，确认开卷检索体系成型']}
+];
+
+/* ============ 检索词库 ============ */
+const KEYWORDS = ['两个确立','两个维护','全心全意为人民服务','共同富裕','社会主要矛盾','四个自信',
+'六个必须坚持','根本原因','2035','中国式现代化','新质生产力','新发展格局','绿水青山','铸牢中华民族共同体意识',
+'一国两制','九二共识','国家富强、民族振兴、人民幸福','经济全球化','和平与发展','联合国宗旨','国际关系民主化',
+'两个大局','国强必霸','三个"者"定位','构建人类命运共同体','持久和平','共商共建共享','终身学习','生涯规划','担当精神'];
+
+/* ============ 状态存储 ============ */
+const KEY='jx-daofa9-checkin-v1';
+let ST={};
+try { ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; } catch {}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch{document.getElementById('saveWarning').hidden=false;}};
+ST.chk = ST.chk||{}; ST.mst = ST.mst||{}; ST.err = ST.err||[];
+
+/* ============ 倒计时 ============ */
+function fmt(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function countdown(){
+  const now=new Date(), ms=GOAL-now;
+  if(ms<=0){document.getElementById('cd').textContent='目标日已到达，去验收';return;}
+  const d=Math.floor(ms/86400000);
+  document.getElementById('cd').textContent='距两册完成 '+d+' 天 · 目标 '+fmt(GOAL);
+}
+
+/* ============ 渲染周卡 ============ */
+let onlyTodo=false, allExpanded=true;
+function dateOf(i){const d=new Date(START); d.setDate(d.getDate()+(i-1)*7); return fmt(d);}
+
+function render(){
+  const box=document.getElementById('weeks'); box.innerHTML='';
+  let tAll=0,tDone=0;
+  W.forEach(wk=>{
+    const done = wk.mst!=null;
+    const tot = wk.tests.length + (wk.tasks?wk.tasks.length:0);
+    let dn=0;
+    wk.tests.forEach((_,j)=>{tAll++; if(ST.chk['w'+wk.w+'-t'+j]){dn++;tDone++;} });
+    (wk.tasks||[]).forEach((_,j)=>{tAll++; if(ST.chk['w'+wk.w+'-a'+j]){dn++;tDone++;} });
+    if(onlyTodo && dn===tot) return;
+    const m=ST.mst['w'+wk.w];
+    const el=document.createElement('div');
+    el.className='week'+(wk.light?' light':'')+(m==='ok'?' done':'');
+    el.innerHTML=
+      '<div class="whead">'+
+        '<span class="wtag">W'+wk.w+'</span>'+
+        '<span class="wtitle">'+wk.title+'</span>'+
+        '<span class="wdate">'+wk.unit+' · '+dateOf(wk.w)+' 起</span>'+
+        (wk.light?'<span class="badge">减量周</span>':'')+
+      '</div>'+
+      '<ul class="pts">'+wk.pts.map(p=>'<li>'+p+'</li>').join('')+'</ul>'+
+      '<div style="font-size:13px;color:#5b6b78;margin-top:8px">合上书回答：</div>'+
+      '<ul class="chk">'+wk.tests.map((t,j)=>
+        '<li><input type="checkbox" id="c-w'+wk.w+'-t'+j+'" '+(ST.chk['w'+wk.w+'-t'+j]?'checked':'')+
+        ' onchange="tick(this)"><label for="c-w'+wk.w+'-t'+j+'">'+t+'</label></li>').join('')+'</ul>'+
+      '<div style="font-size:13px;color:#5b6b78;margin-top:10px">必做：</div>'+
+      '<ul class="chk">'+(wk.tasks||[]).map((t,j)=>
+        '<li><input type="checkbox" id="c-w'+wk.w+'-a'+j+'" '+(ST.chk['w'+wk.w+'-a'+j]?'checked':'')+
+        ' onchange="tick(this)"><label for="c-w'+wk.w+'-a'+j+'">'+t+'</label></li>').join('')+'</ul>'+
+      '<div class="mrow"><span>掌握度：</span>'+
+        ['ok','q','x'].map(v=>{
+          const lab={ok:'✔ 已过关',q:'？ 有疑问',x:'✘ 未掌握'}[v];
+          return '<button class="mbtn '+(m===v?'on-'+v:'')+'" onclick="setM('+wk.w+',\''+v+'\')">'+lab+'</button>';
+        }).join('')+
+        '<span class="tag-user">'+dn+' / '+tot+' 项完成</span>'+
+      '</div>';
+    box.appendChild(el);
+  });
+  const pct = tAll? Math.round(tDone/tAll*100):0;
+  document.getElementById('bar').style.width=pct+'%';
+  const cnt={ok:0,q:0,x:0};
+  Object.values(ST.mst).forEach(v=>{if(cnt[v]!==undefined)cnt[v]++;});
+  document.getElementById('stat').innerHTML =
+    '总进度 '+pct+'%（'+tDone+'/'+tAll+' 项） · 已过关 '+cnt.ok+' 周 · 有疑问 '+cnt.q+' 周 · 未掌握 '+cnt.x+' 周';
+}
+function tick(el){
+  const id=el.id.replace('c-','');
+  ST.chk[id]=el.checked; save(); render();
+}
+function setM(w,v){
+  ST.mst['w'+w] = (ST.mst['w'+w]===v)? null : v;
+  save(); render();
+}
+
+/* ============ 检索演练 ============ */
+let timer=null;
+function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+document.getElementById('btnDrill').onclick=function(){
+  clearInterval(timer);
+  const words=shuffle(KEYWORDS).slice(0,10);
+  document.getElementById('drillWords').innerHTML = words.map((w,i)=>'<span>'+(i+1)+'. '+w+'</span>').join('');
+  let s=90; document.getElementById('timer').textContent=s;
+  timer=setInterval(()=>{
+    s--; document.getElementById('timer').textContent=s;
+    if(s<=0){clearInterval(timer); document.getElementById('timer').textContent='到';
+      alert('时间到。你在课本上找到了几个？找不到的词，现在补一次定位。');}
+  },1000);
+};
+document.getElementById('btnStop').onclick=function(){clearInterval(timer);};
+
+/* ============ 错题本 ============ */
+function renderErr(){
+  const ul=document.getElementById('errList'); ul.innerHTML='';
+  if(!ST.err.length){ul.innerHTML='<li style="border:none;background:none;color:#5b6b78">还没有登记错题。</li>';}
+  ST.err.forEach((e,i)=>{
+    const li=document.createElement('li');
+    const tag=document.createElement('span');tag.className='et';tag.textContent=e.t;
+    const content=document.createElement('span');content.className='ec';
+    const date=document.createElement('b');date.textContent=e.d;
+    content.append(date,' · '+e.s,document.createElement('br'),e.n);
+    const remove=document.createElement('button');remove.className='del';remove.type='button';remove.textContent='删除';remove.onclick=()=>delErr(i);
+    li.append(tag,content,remove);
+    ul.appendChild(li);
+  });
+  const c={}; ST.err.forEach(e=>c[e.t]=(c[e.t]||0)+1);
+  const rank=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('errCount').textContent = ST.err.length?
+    ('共 '+ST.err.length+' 道 · 最多：'+(rank[0][0]+' '+rank[0][1]+' 道')) : '';
+}
+document.getElementById('btnAddErr').onclick=function(){
+  const d=document.getElementById('eDate').value||fmt(new Date());
+  const t=document.getElementById('eType').value;
+  const s=document.getElementById('eSrc').value.trim()||'未注明来源';
+  const n=document.getElementById('eNote').value.trim();
+  if(!n){alert('请写下正确答案要点或你错在哪。');return;}
+  ST.err.unshift({d,t,s,n}); save(); renderErr();
+  document.getElementById('eSrc').value='';document.getElementById('eNote').value='';
+};
+function delErr(i){ST.err.splice(i,1); save(); renderErr();}
+
+/* ============ 控制 ============ */
+document.getElementById('btnCollapse').onclick=()=>{onlyTodo=true; render();};
+document.getElementById('btnExpand').onclick=()=>{onlyTodo=false; render();};
+document.getElementById('btnReset').onclick=function(){
+  if(confirm('会清空本机所有打卡、掌握度和错题记录，确定？')){
+    ST={chk:{},mst:{},err:[]}; save(); render(); renderErr();
+  }
+};
+
+/* ============ 启动 ============ */
+countdown(); setInterval(countdown,60000);
+document.getElementById('eDate').value=fmt(new Date());
+render(); renderErr();
+</script>
+</body>
+</html>
