@@ -24,6 +24,19 @@
 .quiz-frame{max-width:720px;margin:0 auto}.stat{white-space:nowrap}.guide .method p{margin-bottom:8px}
 @media(max-width:560px){.mast{grid-template-columns:1fr;gap:2px;padding-bottom:7px}.mast nav button{min-height:44px;padding:6px 10px}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.subject{min-height:104px;padding:12px}.routebox{grid-template-columns:1fr}.routebox article{padding:12px}.hero .metrics{margin-top:15px;gap:7px 12px}.crumb{margin:6px 0}}
 @media(max-width:340px){.subjects{grid-template-columns:1fr}}
+.quick-heading{font-size:clamp(24px,4vw,32px);margin:18px 0 12px}
+.quick-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.quick-panel{min-width:0;margin:0;padding:0;overflow:hidden;border-radius:15px;box-shadow:0 2px 6px #23332e10}
+.quick-panel .quick-label{padding:10px 15px;background:#155d4d;color:white}
+.quick-panel.knowledge .quick-label{background:#4a367e}
+.quick-label h2{margin:0;font-size:clamp(1.05rem,2.5vw,1.34rem)}
+.quick-links{display:grid;gap:5px;padding:8px}
+.quick-link{display:flex;width:100%;align-items:center;justify-content:space-between;gap:5px;min-height:44px;background:#eff8f3;color:#174738;border:1px solid #c9ded3;border-radius:9px;text-align:left;padding:7px 10px;text-decoration:none;font-weight:750;font-size:.94rem;line-height:1.25}
+.knowledge .quick-link{background:#f3effb;color:#3c2967;border-color:#dcd1ee}
+.quick-link:hover{border-color:currentColor}.quick-link:focus-visible{outline:3px solid #377c9b;outline-offset:2px}
+.hero.home-practice{padding:16px 22px}.hero.home-practice .metrics{margin-top:4px}.hero.home-practice h2{margin:0}.quick-paths .quick-links a,.quick-paths .quick-links button{position:relative}
+.subject-quick{margin:0 0 20px}.subject-quick .quick-panel:only-child{grid-column:1 / -1}
+@media(max-width:370px){.quick-paths{gap:7px}.quick-panel .quick-label{padding:10px}.quick-links{padding:5px}.quick-link{font-size:.85rem;padding:6px}}
 </style>
 <main id="app"><header class="mast"><button type="button" class="brand" data-act="home">家庭练习站</button><nav aria-label="主导航"><button type="button" id="nav-home" data-act="home">学习首页</button><button type="button" id="nav-review" data-act="reviews">错题回顾</button><button type="button" id="nav-import" data-act="manage">题库工具</button></nav></header><div id="screen"></div><footer>不收集姓名或答题记录。换设备不会自动同步进度。</footer></main>
 <script>
@@ -225,14 +238,37 @@ function balanceHome(openGuide=false){
  set(crumb([['化学','subject:'+subjectIndex],['化学配平',null]])+'<section class="hero"><div class="eyebrow">化学 · 专题</div><h1 tabindex="-1">化学配平</h1><p>'+totalFor(bs)+' 道题 · '+wrongFor(bs)+' 道待复习。先看技巧，或直接选难度开始。</p></section><div class="section-title"><h2>选择难度</h2></div><div class="topic-stack">'+bs.map(b=>btn('<strong>'+balanceLevel(b)+'</strong><small>'+b.questions.length+' 题 · '+count(b)+' 道待复习'+(db.last[b.id]?' · 上次得分 '+db.last[b.id].n+' / '+db.last[b.id].total:'')+'</small>','bank:'+b.id,'class="topic-tile"')).join('')+'</div>'+guide(bs[0]));
  if(openGuide){const panel=screen.querySelector('.guide');panel.open=true;panel.querySelector('summary').focus();panel.scrollIntoView({block:'start'});}
 }
+const reviewLinks=[
+ ['道德与法治','道法 · 19周打卡','daofa-review.html'],
+ ['数学','初中数学总复习','math-review.html?plan=all'],
+ ['数学','九年级数学复习','math-review.html?plan=grade9']
+];
+const knowledgeLinks=[
+ ['化学','化学配平技巧','balance-basic'],
+ ['数学','圆与角知识点','circle'],
+ ['道德与法治','九上道法考点','daofa-grade9-upper']
+];
+function quickPaths(subject=''){
+ const arrow='<span aria-hidden="true">→</span>';
+ const plans=reviewLinks.filter(x=>!subject||x[0]===subject).map(([,label,url])=>'<a class="quick-link" href="'+url+'">'+label+arrow+'</a>').join('');
+ const notes=knowledgeLinks.filter(x=>!subject||x[0]===subject).map(([,label,id])=>btn(label+arrow,'summary:'+id,'class="quick-link"')).join('');
+ const panel=(title,items,extra='')=>items?'<section class="quick-panel '+extra+'"><div class="quick-label"><h2>'+title+'</h2></div><div class="quick-links">'+items+'</div></section>':'';
+ return '<div class="quick-paths'+(subject?' subject-quick':'')+'">'+panel('复习计划',plans)+panel('知识点总结',notes,'knowledge')+'</div>';
+}
+function summaryView(id){
+ const b=bank(id);if(!b?.guide)return home();
+ round=null;navView('home');
+ const label=knowledgeLinks.find(x=>x[2]===id)?.[1]??b.title;
+ set(crumb([['知识点总结',null]])+'<h1 class="quick-heading" tabindex="-1">'+esc(label)+'</h1>'+guide(b).replace('<details class="guide">','<details class="guide" open>')+'<div class="surface row"><strong>想做题检验一下？</strong>'+btn('去对应专题',balanceIds.includes(id)?'balance':'bank:'+id,'class="primary"')+'</div>');
+}
 function home(){
  round=null;navView('home');const groups=subjects();const latest=bank(db.recent)||all().filter(b=>db.last[b.id]).at(-1);
  const recent=latest?'<div class="surface recent row"><div><div class="kicker">最近练习</div><strong>'+esc(latest.title)+'</strong><p class="muted">'+(db.last[latest.id]?'上次整组：'+db.last[latest.id].n+' / '+db.last[latest.id].total:'尚未提交整组成绩')+'</p></div>'+btn('回到这个专题','bank:'+latest.id,'class="primary"')+'</div>':'';
- set('<section class="hero"><div class="eyebrow">小步学习 · 练后复习</div><h1 tabindex="-1">今天从哪一科开始？</h1><p>先选学科和专题。想复习就看知识点，想检验就做题，错题留到回顾区重练。</p><div class="metrics"><span><strong>'+groups.length+'</strong> 门学科</span><span><strong>'+topicTotal()+'</strong> 个专题</span><span><strong>'+totalFor(all())+'</strong> 道题</span><span><strong>'+wrongFor(all())+'</strong> 道待复习</span></div></section>'+recent+'<div class="section-title"><h2>选学科</h2><p>从这里进入各科的专题</p></div><div class="subjects">'+groups.map((subject,i)=>{const bs=forSubject(subject);return btn('<strong>'+esc(subject)+'</strong><small>'+topicsFor(bs)+' 个专题 · '+totalFor(bs)+' 道题</small><small>'+ (wrongFor(bs)?wrongFor(bs)+' 道待复习':'暂无待复习错题')+'</small>','subject:'+i,'class="subject" style="--subject:'+subjectStyle(subject)+'"');}).join('')+'</div><div class="surface row"><div><strong>错题回顾</strong><p class="muted">跨学科查看待复习题，想练哪一科都可以。</p></div>'+btn('打开错题回顾','reviews')+'</div>'+(failedStorage?'<p class="error">当前浏览器无法保存数据，关闭页面后记录可能丢失。</p>':''));
+ set('<h1 class="quick-heading" tabindex="-1">今天想学什么？</h1>'+quickPaths()+'<section class="hero home-practice"><h2>做专项练习</h2><div class="metrics"><span><strong>'+groups.length+'</strong> 门学科</span><span><strong>'+topicTotal()+'</strong> 个专题</span><span><strong>'+totalFor(all())+'</strong> 道题</span><span><strong>'+wrongFor(all())+'</strong> 道待复习</span></div></section>'+recent+'<div class="section-title"><h2>选学科</h2><p>从这里进入各科的专题</p></div><div class="subjects">'+groups.map((subject,i)=>{const bs=forSubject(subject);return btn('<strong>'+esc(subject)+'</strong><small>'+topicsFor(bs)+' 个专题 · '+totalFor(bs)+' 道题</small><small>'+ (wrongFor(bs)?wrongFor(bs)+' 道待复习':'暂无待复习错题')+'</small>','subject:'+i,'class="subject" style="--subject:'+subjectStyle(subject)+'"');}).join('')+'</div><div class="surface row"><div><strong>错题回顾</strong><p class="muted">跨学科查看待复习题，想练哪一科都可以。</p></div>'+btn('打开错题回顾','reviews')+'</div>'+(failedStorage?'<p class="error">当前浏览器无法保存数据，关闭页面后记录可能丢失。</p>':''));
 }
 function listSubject(subject){
  if(!subject)return home();round=null;navView('home');const bs=forSubject(subject);const balance=bs.filter(b=>balanceIds.includes(b.id));const grouped=balance.length===2;const tiles=grouped?btn('<strong>化学配平</strong><small>基础 / 进阶 · '+totalFor(balance)+' 题 · '+wrongFor(balance)+' 道待复习</small>','balance','class="topic-tile"'):'';
- set(crumb([[subject,null]])+'<section class="hero"><div class="eyebrow">学科专题</div><h1 tabindex="-1">'+esc(subject)+'</h1><p>'+topicsFor(bs)+' 个专题 · '+totalFor(bs)+' 道题 · '+wrongFor(bs)+' 道待复习。选择本次练习的专题。</p></section>'+ (subject==='道德与法治'?'<div class="surface row"><div><strong>19 周复习打卡</strong><p class="muted">按周勾选学习任务、标记掌握度，与题库分开。</p></div><a href="daofa-review.html">打开复习打卡表</a></div>':'')+(subject==='数学'?'<div class="surface"><h2>数学复习打卡</h2><p class="muted">两个计划分别记进度，圆几何题库仍在下方。</p><div class="row"><a href="math-review.html?plan=all">初中数学总复习</a><a href="math-review.html?plan=grade9">九年级数学</a></div></div>':'')+'<div class="section-title"><h2>专题地图</h2></div><div class="topic-stack">'+tiles+bs.filter(b=>!grouped||!balanceIds.includes(b.id)).map(b=>btn('<span class="pill">'+esc(b.grade)+'</span><strong>'+esc(b.title)+'</strong><small>'+b.questions.length+' 题 · '+count(b)+' 道待复习'+(db.last[b.id]?' · 上次得分 '+db.last[b.id].n+' / '+db.last[b.id].total:'')+'</small>','bank:'+b.id,'class="topic-tile"')).join('')+'</div>');
+ set(crumb([[subject,null]])+'<section class="hero"><div class="eyebrow">学科专题</div><h1 tabindex="-1">'+esc(subject)+'</h1><p>'+topicsFor(bs)+' 个专题 · '+totalFor(bs)+' 道题 · '+wrongFor(bs)+' 道待复习。选择本次练习的专题。</p></section>'+quickPaths(subject)+'<div class="section-title"><h2>专题地图</h2></div><div class="topic-stack">'+tiles+bs.filter(b=>!grouped||!balanceIds.includes(b.id)).map(b=>btn('<span class="pill">'+esc(b.grade)+'</span><strong>'+esc(b.title)+'</strong><small>'+b.questions.length+' 题 · '+count(b)+' 道待复习'+(db.last[b.id]?' · 上次得分 '+db.last[b.id].n+' / '+db.last[b.id].total:'')+'</small>','bank:'+b.id,'class="topic-tile"')).join('')+'</div>');
 }
 function landing(b,openGuide=false){
  if(!b)return home();round=null;navView('home');const n=count(b);
@@ -261,7 +297,7 @@ function finish(){const {b,list,only}=round;const n=list.filter(x=>x.opts[x.pick
 function normalize(f){const idOk=x=>typeof x==='string'&&/^[a-z0-9][a-z0-9-]{0,59}$/.test(x);const t=(x,m=500)=>typeof x==='string'&&x.trim()&&x.length<=m;if(!f||!idOk(f.id)||!t(f.title,90)||!t(f.subject,30)||!t(f.grade,30)||!Array.isArray(f.questions)||!f.questions.length||f.questions.length>250)throw Error('题库需要有效的 id、标题、科目、年级和 1–250 道题。');let ids=new Set();
 const questions=f.questions.map((q,i)=>{if(!q||!idOk(q.id)||ids.has(q.id)||!t(q.prompt,1000)||!Array.isArray(q.options)||q.options.length!==4||!q.options.every(x=>t(x,300))||new Set(q.options.map(x=>x.trim())).size!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3||!Array.isArray(q.steps)||!q.steps.length||q.steps.length>20||!q.steps.every(x=>t(x,500)))throw Error('第 '+(i+1)+' 题格式不正确：请检查唯一题号、四个不同选项、答案下标（0–3）和解析。');ids.add(q.id);return {id:q.id,title:t(q.title,120)?q.title:'',prompt:q.prompt,options:q.options,answer:q.answer,hint:t(q.hint)?q.hint:'',steps:q.steps}});
 const notes=Array.isArray(f.notes)?f.notes.filter(x=>Array.isArray(x)&&x.length===2&&t(x[0],100)&&t(x[1],500)).slice(0,12):[];const guide=notes.length?'<summary>知识点速查</summary><p class="muted">本专题为复习自测，不是官方题库；教材版本以学校发放为准。</p>'+notes.map(([heading,body])=>'<div class="method"><h3>'+esc(heading)+'</h3><p>'+esc(body)+'</p></div>').join(''):'';return {id:f.id,title:f.title,subject:f.subject,grade:f.grade,questions,guide};}
-document.getElementById('app').addEventListener('click',e=>{let el=e.target.closest('button[data-act]');if(!el||el.disabled)return;const [act,id]=el.dataset.act.split(':');if(act==='home')home();else if(act==='reviews')reviews();else if(act==='manage')manage();else if(act==='subject')listSubject(subjects()[+id]);else if(act==='balance')balanceHome();else if(act==='notes'){if(balanceIds.includes(id))balanceHome(true);else landing(bank(id),true);}else if(act==='bank')landing(bank(id));else if(act==='start'||act==='review')start(bank(id),act==='review');else if(act==='pick')pick(+id);else if(act==='next'){if(round.at===round.list.length-1)finish();else{round.at++;render()}}});
+document.getElementById('app').addEventListener('click',e=>{let el=e.target.closest('button[data-act]');if(!el||el.disabled)return;const [act,id]=el.dataset.act.split(':');if(act==='home')home();else if(act==='reviews')reviews();else if(act==='manage')manage();else if(act==='subject')listSubject(subjects()[+id]);else if(act==='summary')summaryView(id);else if(act==='balance')balanceHome();else if(act==='notes'){if(balanceIds.includes(id))balanceHome(true);else landing(bank(id),true);}else if(act==='bank')landing(bank(id));else if(act==='start'||act==='review')start(bank(id),act==='review');else if(act==='pick')pick(+id);else if(act==='next'){if(round.at===round.list.length-1)finish();else{round.at++;render()}}});
 screen.addEventListener('change',async e=>{if(e.target.id!=='file'||!e.target.files[0])return;try{const file=e.target.files[0];if(file.size>500000)throw Error('单个题库请小于 500 KB。');const b=normalize(JSON.parse(await file.text()));if(bank(b.id))throw Error('题库 ID 已存在，请给新题库换一个 ID。');db.imports.push(b);const ok=save();manage('已添加：'+b.title+(ok?'':'（仅当前页面有效）'));}catch(err){manage(err instanceof SyntaxError?'无法读取 JSON，请按示例检查标点。':err.message);}});
 home();
 </script>
