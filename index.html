@@ -241,17 +241,19 @@ function balanceHome(openGuide=false){
 const reviewLinks=[
  ['道德与法治','道法 · 19周打卡','daofa-review.html'],
  ['数学','初中数学总复习','math-review.html?plan=all'],
- ['数学','九年级数学复习','math-review.html?plan=grade9']
+ ['数学','九年级数学复习','math-review.html?plan=grade9'],
+ ['物理','九年级物理复习','physics-review.html?view=plan']
 ];
 const knowledgeLinks=[
  ['化学','化学配平技巧','balance-basic'],
  ['数学','圆与角知识点','circle'],
- ['道德与法治','九上道法考点','daofa-grade9-upper']
+ ['道德与法治','九上道法考点','daofa-grade9-upper'],
+ ['物理','九年级物理知识点',null,'physics-review.html?view=notes']
 ];
 function quickPaths(subject=''){
  const arrow='<span aria-hidden="true">→</span>';
  const plans=reviewLinks.filter(x=>!subject||x[0]===subject).map(([,label,url])=>'<a class="quick-link" href="'+url+'">'+label+arrow+'</a>').join('');
- const notes=knowledgeLinks.filter(x=>!subject||x[0]===subject).map(([,label,id])=>btn(label+arrow,'summary:'+id,'class="quick-link"')).join('');
+ const notes=knowledgeLinks.filter(x=>!subject||x[0]===subject).map(([,label,id,url])=>url?'<a class="quick-link" href="'+url+'">'+label+arrow+'</a>':btn(label+arrow,'summary:'+id,'class="quick-link"')).join('');
  const panel=(title,items,extra='')=>items?'<section class="quick-panel '+extra+'"><div class="quick-label"><h2>'+title+'</h2></div><div class="quick-links">'+items+'</div></section>':'';
  return '<div class="quick-paths'+(subject?' subject-quick':'')+'">'+panel('复习计划',plans)+panel('知识点总结',notes,'knowledge')+'</div>';
 }
